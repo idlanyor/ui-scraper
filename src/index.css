@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arabic: "Adobe Naskh", "Traditional Arabic", "Simplified Arabic", serif;
+}
+
+@layer base {
+  .font-arabic {
+    font-family: var(--font-arabic);
+    direction: rtl;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
-import { Download, ExternalLink } from 'lucide-react';
+import { Download, ExternalLink, AtSign } from 'lucide-react';
 
 export default function Threads() {
   const [url, setUrl] = useState('');
@@ -28,69 +28,87 @@ export default function Threads() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold">Threads Downloader</h2>
-        <p className="text-gray-400">Save images and videos from Threads</p>
+    <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in duration-500 pb-20">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <AtSign className="text-[var(--text-primary)]" size={36} />
+            Threads Saver
+          </h2>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Archive content from Threads.net.</p>
+        </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="relative">
-        <input 
-          type="text" 
-          placeholder="Paste Threads URL here..." 
-          className="w-full bg-gray-950 border border-gray-800 text-white p-4 pr-32 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all shadow-lg"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-        />
+      <form onSubmit={handleSubmit} className="relative flex">
+        <div className="relative flex-1">
+            <AtSign className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" size={20} />
+            <input 
+              type="text" 
+              placeholder="Paste Threads URL here..." 
+              className="w-full bg-[var(--bg-primary)] border-2 border-[var(--border-color)] text-[var(--text-primary)] p-5 pl-14 focus:outline-none focus:border-blue-600 transition-all font-medium"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+            />
+        </div>
         <button 
           type="submit" 
           disabled={loading}
-          className="absolute right-2 top-2 bottom-2 bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-blue-600 hover:opacity-90 text-white px-8 font-black uppercase tracking-widest text-xs transition-all disabled:opacity-50 border-2 border-blue-600"
         >
           {loading ? '...' : 'Fetch'}
         </button>
       </form>
 
-      {error && <div className="bg-red-900/30 border border-red-800 text-red-200 p-4 rounded-lg text-center">{error}</div>}
+      {error && (
+        <div className="bg-red-500/10 border-l-4 border-red-500 text-red-500 p-4 font-bold text-sm">
+          {error}
+        </div>
+      )}
 
       {data && (
-        <div className="bg-gray-950 border border-gray-800 rounded-xl overflow-hidden shadow-2xl p-6 space-y-4">
+        <div className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] overflow-hidden shadow-xl animate-in slide-in-from-bottom-4 duration-500">
            {data.videoUrl ? (
-             <div className="bg-black rounded-lg overflow-hidden">
-                <video src={data.videoUrl} controls className="w-full max-h-[500px]" poster={data.imageUrl} />
+             <div className="bg-black flex items-center justify-center border-b-2 border-[var(--border-color)]">
+                <video src={data.videoUrl} controls className="max-h-[600px] w-auto max-w-full" poster={data.imageUrl} />
              </div>
            ) : data.imageUrl ? (
-             <img src={data.imageUrl} alt="Post" className="w-full rounded-lg" />
+             <div className="bg-[var(--bg-secondary)] border-b-2 border-[var(--border-color)]">
+                <img src={data.imageUrl} alt="Post" className="w-full h-auto object-contain max-h-[600px]" />
+             </div>
            ) : (
-             <div className="bg-gray-900 p-10 text-center text-gray-500 rounded-lg">No media found</div>
+             <div className="bg-[var(--bg-secondary)] p-12 text-center text-[var(--text-secondary)] border-b-2 border-[var(--border-color)]">
+                <p className="font-bold uppercase tracking-widest text-xs">No media found</p>
+             </div>
            )}
 
-           <div className="space-y-2">
-             <h3 className="text-xl font-bold">{data.title}</h3>
-             <p className="text-gray-300">{data.description}</p>
-           </div>
+           <div className="p-8 space-y-6">
+             <div className="space-y-2 border-l-4 border-blue-600 pl-6">
+               <h3 className="text-xl font-bold text-[var(--text-primary)]">{data.title}</h3>
+               <p className="text-[var(--text-secondary)] font-medium">{data.description}</p>
+             </div>
 
-           <div className="flex gap-4 pt-4 border-t border-gray-800">
-             {data.videoUrl && (
-                <a 
-                  href={data.videoUrl} 
-                  download 
-                  target="_blank"
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg text-center font-bold flex items-center justify-center gap-2"
-                >
-                  <Download size={18} /> Download Video
-                </a>
-             )}
-             {data.imageUrl && (
-                <a 
-                  href={data.imageUrl} 
-                  download 
-                  target="_blank"
-                  className="flex-1 bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-center font-bold flex items-center justify-center gap-2"
-                >
-                  <Download size={18} /> Download Image
-                </a>
-             )}
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 border-t-2 border-[var(--border-color)]">
+               {data.videoUrl && (
+                  <a 
+                    href={data.videoUrl} 
+                    download 
+                    target="_blank"
+                    className="bg-blue-600 hover:opacity-90 text-white py-4 text-center font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 border-2 border-blue-600"
+                  >
+                    <Download size={16} /> Save Video
+                  </a>
+               )}
+               {data.imageUrl && (
+                  <a 
+                    href={data.imageUrl} 
+                    download 
+                    target="_blank"
+                    className="bg-[var(--text-primary)] hover:opacity-90 text-[var(--bg-primary)] py-4 text-center font-black uppercase tracking-widest text-xs flex items-center justify-center gap-2 border-2 border-[var(--text-primary)]"
+                  >
+                    <Download size={16} /> Save Image
+                  </a>
+               )}
+             </div>
            </div>
         </div>
       )}

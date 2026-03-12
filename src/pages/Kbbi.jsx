@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
-import { Search, Book } from 'lucide-react';
+import { Search, Book, BookOpen } from 'lucide-react';
 
 export default function Kbbi() {
   const [word, setWord] = useState('');
@@ -26,53 +26,76 @@ export default function Kbbi() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold">KBBI Daring</h2>
-        <p className="text-gray-400">Kamus Besar Bahasa Indonesia</p>
+    <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in duration-500 pb-20">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <Book className="text-emerald-600" size={36} />
+            KBBI Daring
+          </h2>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Kamus Besar Bahasa Indonesia.</p>
+        </div>
       </div>
 
-      <form onSubmit={handleSearch} className="relative">
-        <input 
-          type="text" 
-          placeholder="Cari kata..." 
-          className="w-full bg-gray-950 border border-gray-800 text-white p-4 pr-32 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-lg"
-          value={word}
-          onChange={(e) => setWord(e.target.value)}
-        />
+      <form onSubmit={handleSearch} className="relative flex">
+        <div className="relative flex-1">
+            <BookOpen className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" size={20} />
+            <input 
+              type="text" 
+              placeholder="Cari kata (misal: 'cinta')..." 
+              className="w-full bg-[var(--bg-primary)] border-2 border-[var(--border-color)] text-[var(--text-primary)] p-5 pl-14 focus:outline-none focus:border-emerald-600 transition-all font-medium"
+              value={word}
+              onChange={(e) => setWord(e.target.value)}
+            />
+        </div>
         <button 
           type="submit" 
           disabled={loading}
-          className="absolute right-2 top-2 bottom-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 rounded-lg font-medium transition-colors disabled:opacity-50"
+          className="bg-emerald-600 hover:opacity-90 text-white px-8 font-black uppercase tracking-widest text-xs transition-all disabled:opacity-50 border-2 border-emerald-600"
         >
-          {loading ? '...' : <Search />}
+          {loading ? '...' : <Search size={20} />}
         </button>
       </form>
 
-      {error && <div className="bg-red-900/30 border border-red-800 text-red-200 p-4 rounded-lg text-center">{error}</div>}
+      {error && (
+        <div className="bg-red-500/10 border-l-4 border-red-500 text-red-500 p-4 font-bold text-sm">
+          {error}
+        </div>
+      )}
 
       {result && (
-        <div className="bg-gray-950 border border-gray-800 rounded-xl p-8 space-y-6">
-           <div className="flex items-center space-x-3 border-b border-gray-800 pb-4">
-             <Book className="text-emerald-500" size={32} />
-             <h3 className="text-3xl font-serif font-bold capitalize">{result.word}</h3>
+        <div className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] p-8 md:p-12 space-y-8 animate-in slide-in-from-bottom-4 duration-500 relative overflow-hidden">
+           <div className="flex items-center space-x-4 border-b-2 border-[var(--border-color)] pb-6 relative z-10">
+             <div className="bg-emerald-600/10 p-3 border-2 border-emerald-600 text-emerald-600">
+                <BookOpen size={32} />
+             </div>
+             <div>
+                <div className="text-[10px] font-black uppercase text-[var(--text-secondary)] tracking-widest">Entri Kata</div>
+                <h3 className="text-4xl font-black text-[var(--text-primary)] capitalize tracking-tight">{result.word}</h3>
+             </div>
            </div>
 
-           <div className="space-y-4">
+           <div className="space-y-6 relative z-10">
              {result.meanings.map((m, idx) => (
-               <div key={idx} className="flex gap-4">
-                  <span className="text-emerald-500 font-bold select-none">{idx + 1}.</span>
-                  <div>
-                    <div className="flex flex-wrap gap-2 mb-1">
+               <div key={idx} className="flex gap-6 group">
+                  <span className="text-emerald-600 font-black text-2xl select-none opacity-50 group-hover:opacity-100 transition-opacity">
+                    {(idx + 1).toString().padStart(2, '0')}
+                  </span>
+                  <div className="flex-1 space-y-2 pt-1">
+                    <div className="flex flex-wrap gap-2">
                       {m.class.split(', ').map((c, i) => (
-                        <span key={i} className="text-xs bg-gray-800 text-gray-400 px-1.5 py-0.5 rounded">{c}</span>
+                        <span key={i} className="text-[10px] font-black uppercase bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-secondary)] px-2 py-1 tracking-wider">{c}</span>
                       ))}
-                      <span className="text-xs font-bold text-gray-500 uppercase tracking-wide">{m.label}</span>
+                      <span className="text-[10px] font-black uppercase text-emerald-600 tracking-wider flex items-center">{m.label}</span>
                     </div>
-                    <p className="text-gray-300 leading-relaxed">{m.definition}</p>
+                    <p className="text-[var(--text-primary)] leading-relaxed font-serif text-lg">{m.definition}</p>
                   </div>
                </div>
              ))}
+           </div>
+           
+           <div className="absolute top-0 right-0 p-10 opacity-5 pointer-events-none">
+              <Book size={300} />
            </div>
         </div>
       )}

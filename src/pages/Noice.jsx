@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
-import { Headphones, ExternalLink } from 'lucide-react';
+import { Headphones, ExternalLink, Download, Mic2 } from 'lucide-react';
 
 export default function Noice() {
   const [url, setUrl] = useState('');
@@ -28,71 +28,90 @@ export default function Noice() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold">Noice Audio Extractor</h2>
-        <p className="text-gray-400">Listen to Noice content without login</p>
+    <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in duration-500 pb-20">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <Mic2 className="text-purple-600" size={36} />
+            Noice Extractor
+          </h2>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Audio stream extractor for Noice content.</p>
+        </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="relative">
-        <input 
-          type="text" 
-          placeholder="Paste Noice URL here..." 
-          className="w-full bg-gray-950 border border-gray-800 text-white p-4 pr-32 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent transition-all shadow-lg"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-        />
+      <form onSubmit={handleSubmit} className="relative flex">
+        <div className="relative flex-1">
+            <Headphones className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" size={20} />
+            <input 
+              type="text" 
+              placeholder="Paste Noice URL here..." 
+              className="w-full bg-[var(--bg-primary)] border-2 border-[var(--border-color)] text-[var(--text-primary)] p-5 pl-14 focus:outline-none focus:border-purple-600 transition-all font-medium"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+            />
+        </div>
         <button 
           type="submit" 
           disabled={loading}
-          className="absolute right-2 top-2 bottom-2 bg-purple-600 hover:bg-purple-700 text-white px-6 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-purple-600 hover:opacity-90 text-white px-8 font-black uppercase tracking-widest text-xs transition-all disabled:opacity-50 border-2 border-purple-600"
         >
-          {loading ? 'Processing...' : 'Extract'}
+          {loading ? '...' : 'Extract'}
         </button>
       </form>
       
-      {loading && <p className="text-center text-gray-400 animate-pulse">Please wait, downloading and converting audio stream...</p>}
+      {loading && (
+        <div className="text-center py-20 flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-purple-600 border-t-transparent animate-spin" />
+          <p className="text-[var(--text-secondary)] font-black uppercase tracking-widest text-xs animate-pulse">Processing Stream</p>
+        </div>
+      )}
 
-      {error && <div className="bg-red-900/30 border border-red-800 text-red-200 p-4 rounded-lg text-center">{error}</div>}
+      {error && (
+        <div className="bg-red-500/10 border-l-4 border-red-500 text-red-500 p-4 font-bold text-sm">
+          {error}
+        </div>
+      )}
 
       {data && (
-        <div className="bg-gray-950 border border-gray-800 rounded-xl overflow-hidden shadow-2xl p-8 space-y-6 text-center">
-           <div className="w-20 h-20 bg-purple-900/50 rounded-full flex items-center justify-center mx-auto text-purple-400">
+        <div className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] p-8 md:p-12 space-y-8 animate-in slide-in-from-bottom-4 duration-500 shadow-xl">
+           <div className="w-24 h-24 bg-purple-600 flex items-center justify-center mx-auto text-white border-4 border-[var(--bg-primary)] outline outline-2 outline-purple-600">
              <Headphones size={40} />
            </div>
 
-           <div>
-             <h3 className="text-2xl font-bold">{data.title}</h3>
-             <p className="text-gray-400 mt-2">Audio Stream Ready</p>
+           <div className="text-center space-y-2">
+             <h3 className="text-2xl font-black text-[var(--text-primary)] uppercase tracking-tight">{data.title}</h3>
+             <p className="text-[var(--text-secondary)] font-bold uppercase tracking-widest text-xs">Audio Ready</p>
            </div>
 
            {data.audioSrc ? (
-             <div className="space-y-4">
-               <audio controls className="w-full" src={data.audioSrc} autoPlay>
-                 Your browser does not support the audio element.
-               </audio>
+             <div className="space-y-6">
+               <div className="bg-[var(--bg-secondary)] p-4 border-2 border-[var(--border-color)]">
+                  <audio controls className="w-full accent-purple-600" src={data.audioSrc} autoPlay>
+                    Your browser does not support the audio element.
+                  </audio>
+               </div>
                <a 
                  href={data.audioSrc} 
                  download
-                 className="inline-block bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors"
+                 className="flex items-center justify-center gap-2 w-full bg-[var(--text-primary)] hover:bg-purple-600 text-[var(--bg-primary)] hover:text-white py-4 font-black uppercase tracking-widest text-xs transition-colors"
                >
-                 Download MP3
+                 <Download size={16} /> Download MP3
                </a>
              </div>
            ) : (
-             <div className="bg-yellow-900/20 text-yellow-500 p-4 rounded-lg">
-               No direct audio source found. It might be DRM protected or not available.
+             <div className="bg-yellow-500/10 border-l-4 border-yellow-500 p-4 text-yellow-600 font-bold text-sm">
+               No direct audio source found.
              </div>
            )}
 
-           <div className="pt-4 border-t border-gray-800">
+           <div className="pt-8 border-t-2 border-[var(--border-color)] flex justify-center">
              <a 
                href={url} 
                target="_blank" 
                rel="noreferrer"
-               className="inline-flex items-center text-purple-400 hover:text-purple-300 transition-colors"
+               className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-purple-600 font-bold uppercase tracking-widest text-xs transition-colors"
              >
-               Open Original Link <ExternalLink size={16} className="ml-2" />
+               Open Original Source <ExternalLink size={14} />
              </a>
            </div>
         </div>

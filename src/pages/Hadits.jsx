@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
-import { BookOpen, Search } from 'lucide-react';
+import { BookOpen, Search, Bookmark } from 'lucide-react';
 
 const COLLECTIONS = [
   { id: 'bukhari', name: 'Shahih Bukhari' },
@@ -39,55 +39,76 @@ export default function Hadits() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold">Kumpulan Hadits</h2>
-        <p className="text-gray-400">Cari hadits berdasarkan perawi dan nomor</p>
+    <div className="max-w-4xl mx-auto space-y-10 animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <BookOpen className="text-emerald-600" size={36} />
+            Hadits Collection
+          </h2>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Authentic Prophetic Traditions.</p>
+        </div>
       </div>
 
-      <form onSubmit={handleSearch} className="flex gap-4 max-w-xl mx-auto bg-gray-950 p-4 rounded-xl border border-gray-800">
-        <select 
-          className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-600 outline-none appearance-none text-white"
-          value={collection} onChange={e => setCollection(e.target.value)}
-        >
-            {COLLECTIONS.map(c => (
-                <option key={c.id} value={c.id}>{c.name}</option>
-            ))}
-        </select>
-        <input 
-          type="number" placeholder="No. Hadits" 
-          className="flex-1 bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-600 outline-none text-white"
-          value={number} onChange={e => setNumber(e.target.value)}
-        />
-        <button 
-          type="submit" 
-          disabled={loading}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 rounded-lg font-bold transition-colors disabled:opacity-50"
-        >
-          {loading ? '...' : <Search />}
-        </button>
+      <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-4 bg-[var(--bg-primary)] p-6 border-2 border-[var(--border-color)]">
+        <div className="flex-1 space-y-2">
+            <label className="text-[10px] font-black uppercase text-[var(--text-secondary)] tracking-widest">Collection</label>
+            <select 
+              className="w-full bg-[var(--bg-secondary)] border-2 border-[var(--border-color)] px-4 py-3 focus:outline-none focus:border-emerald-600 text-[var(--text-primary)] font-bold transition-all"
+              value={collection} onChange={e => setCollection(e.target.value)}
+            >
+                {COLLECTIONS.map(c => (
+                    <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
+            </select>
+        </div>
+        <div className="flex-1 space-y-2">
+            <label className="text-[10px] font-black uppercase text-[var(--text-secondary)] tracking-widest">Number</label>
+            <input 
+              type="number" placeholder="No. Hadits (e.g., 1)" 
+              className="w-full bg-[var(--bg-secondary)] border-2 border-[var(--border-color)] px-4 py-3 focus:outline-none focus:border-emerald-600 text-[var(--text-primary)] font-bold transition-all"
+              value={number} onChange={e => setNumber(e.target.value)}
+            />
+        </div>
+        <div className="flex items-end">
+            <button 
+              type="submit" 
+              disabled={loading}
+              className="h-[52px] w-full md:w-auto bg-emerald-600 hover:opacity-90 text-white px-8 font-black uppercase tracking-widest text-xs transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              {loading ? 'Searching...' : <><Search size={16} /> SEARCH</>}
+            </button>
+        </div>
       </form>
 
-      {error && <div className="bg-red-900/30 border border-red-800 text-red-200 p-4 rounded-lg text-center">{error}</div>}
+      {error && (
+        <div className="bg-red-500/10 border-l-4 border-red-500 text-red-500 p-4 font-bold text-sm">
+          {error}
+        </div>
+      )}
 
       {result && (
-        <div className="bg-gray-950 border border-gray-800 rounded-xl p-8 space-y-8 relative overflow-hidden">
-           <div className="absolute top-0 right-0 p-4 opacity-10">
-                <BookOpen size={100} />
+        <div className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] p-8 md:p-12 space-y-8 relative overflow-hidden animate-in slide-in-from-bottom-4 duration-500">
+           <div className="absolute top-0 right-0 p-8 opacity-5">
+                <BookOpen size={200} className="text-[var(--text-primary)]" />
            </div>
 
-           <div className="border-b border-gray-800 pb-4">
-             <h3 className="text-xl font-bold text-emerald-500">{result.title}</h3>
-             <p className="text-gray-500 text-sm mt-1">{result.chapter}</p>
+           <div className="border-b-2 border-[var(--border-color)] pb-6 relative z-10">
+             <div className="flex items-center gap-2 text-emerald-600 font-black uppercase tracking-widest text-xs mb-2">
+                <Bookmark size={14} />
+                <span>Result Found</span>
+             </div>
+             <h3 className="text-2xl md:text-3xl font-black text-[var(--text-primary)] uppercase tracking-tight">{result.title}</h3>
+             <p className="text-[var(--text-secondary)] font-bold uppercase tracking-wider text-xs mt-2">{result.chapter}</p>
            </div>
 
-           <div className="space-y-6">
-              <p className="text-right font-arabic text-2xl leading-loose text-gray-200" dir="rtl">
+           <div className="space-y-8 relative z-10">
+              <p className="text-right font-arabic text-3xl md:text-4xl leading-[2] text-[var(--text-primary)]" dir="rtl">
                   {result.arabic}
               </p>
-              <div className="bg-gray-900 p-6 rounded-lg border border-gray-800">
-                  <h4 className="text-sm font-bold text-gray-500 uppercase mb-2">Terjemahan</h4>
-                  <p className="text-gray-300 leading-relaxed italic">
+              <div className="bg-[var(--bg-secondary)] p-8 border-l-4 border-emerald-600">
+                  <h4 className="text-xs font-black text-[var(--text-secondary)] uppercase tracking-widest mb-4">Translation</h4>
+                  <p className="text-[var(--text-primary)] leading-relaxed font-medium text-lg">
                       "{result.translation}"
                   </p>
               </div>

@@ -69,45 +69,47 @@ export default function TraceMoe() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 pb-10">
-      <div className="text-center md:text-left">
-        <h2 className="text-3xl font-bold text-white flex items-center justify-center md:justify-start gap-3">
-          <Play className="text-blue-500 fill-blue-500" size={32} />
-          <span>Anime Scene Search</span>
-        </h2>
-        <p className="text-gray-400 mt-2">Cari tahu judul anime dan episode dari sebuah screenshot menggunakan trace.moe</p>
+    <div className="max-w-6xl mx-auto space-y-10 animate-in fade-in duration-500 pb-20">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <Play className="text-blue-600" size={36} />
+            <span>Trace Anime</span>
+          </h2>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Identify anime scenes from screenshots.</p>
+        </div>
       </div>
 
-      <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 shadow-xl">
-        <form onSubmit={handleSearch} className="space-y-6">
-          <div className="grid md:grid-cols-2 gap-6">
+      <div className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] p-8 shadow-xl">
+        <form onSubmit={handleSearch} className="space-y-8">
+          <div className="grid md:grid-cols-2 gap-8">
             {/* URL Input */}
-            <div className="space-y-2">
-              <label className="text-xs text-gray-400 uppercase font-bold tracking-wider flex items-center gap-2">
-                <ImageIcon size={14} className="text-blue-500" />
-                URL Gambar Screenshot
+            <div className="space-y-3">
+              <label className="text-[10px] text-[var(--text-secondary)] uppercase font-black tracking-widest flex items-center gap-2">
+                <ImageIcon size={14} className="text-blue-600" />
+                Screenshot URL
               </label>
               <input 
                 type="text" 
-                placeholder="Tempelkan URL gambar (jpg, png, dsb.)"
+                placeholder="Paste image URL (jpg, png)..."
                 value={imageUrl}
                 onChange={(e) => {
                     setImageUrl(e.target.value);
                     if (e.target.value) clearFile();
                 }}
-                className="w-full bg-gray-950 border border-gray-700 rounded-xl p-3.5 text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 focus:outline-none transition-all"
+                className="w-full bg-[var(--bg-secondary)] border-2 border-[var(--border-color)] p-4 text-[var(--text-primary)] focus:border-blue-600 focus:outline-none transition-all font-medium"
               />
             </div>
 
             {/* File Upload */}
-            <div className="space-y-2">
-              <label className="text-xs text-gray-400 uppercase font-bold tracking-wider flex items-center gap-2">
-                <Upload size={14} className="text-purple-500" />
-                Upload File Gambar
+            <div className="space-y-3">
+              <label className="text-[10px] text-[var(--text-secondary)] uppercase font-black tracking-widest flex items-center gap-2">
+                <Upload size={14} className="text-purple-600" />
+                Upload Image File
               </label>
               <div 
                 onClick={() => fileInputRef.current?.click()}
-                className={`border-2 border-dashed rounded-xl p-3 text-center cursor-pointer transition-all ${selectedFile ? 'border-purple-500 bg-purple-500/5' : 'border-gray-700 hover:border-gray-500 bg-gray-950/50'}`}
+                className={`border-2 border-dashed p-4 text-center cursor-pointer transition-all ${selectedFile ? 'border-purple-600 bg-purple-600/5' : 'border-[var(--border-color)] hover:border-purple-600 bg-[var(--bg-secondary)]'}`}
               >
                 <input 
                   type="file" 
@@ -118,15 +120,15 @@ export default function TraceMoe() {
                 />
                 {selectedFile ? (
                   <div className="flex items-center justify-between px-2">
-                    <span className="text-sm text-purple-400 font-medium truncate max-w-[200px]">{selectedFile.name}</span>
-                    <button type="button" onClick={(e) => { e.stopPropagation(); clearFile(); }} className="p-1 hover:bg-purple-500/20 rounded">
-                      <X size={16} className="text-purple-400" />
+                    <span className="text-sm text-purple-600 font-bold truncate max-w-[200px]">{selectedFile.name}</span>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); clearFile(); }} className="p-1 hover:bg-purple-600 hover:text-white text-purple-600 transition-colors">
+                      <X size={16} />
                     </button>
                   </div>
                 ) : (
-                  <div className="text-sm text-gray-500 flex items-center justify-center gap-2 py-1">
-                    <Upload size={16} />
-                    <span>Klik untuk upload gambar</span>
+                  <div className="text-xs font-bold text-[var(--text-secondary)] flex items-center justify-center gap-2 py-1 uppercase tracking-wider">
+                    <Upload size={14} />
+                    <span>Click to Upload</span>
                   </div>
                 )}
               </div>
@@ -136,82 +138,82 @@ export default function TraceMoe() {
           <button 
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-gray-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center space-x-2 text-lg active:scale-[0.98]"
+            className="w-full bg-blue-600 hover:opacity-90 disabled:opacity-50 text-white font-black uppercase tracking-widest text-xs py-5 transition-all shadow-lg flex items-center justify-center space-x-3 active:scale-[0.99]"
           >
-            {loading ? <RefreshCw size={24} className="animate-spin" /> : <Search size={24} />}
-            <span>{loading ? 'Sedang Mencari...' : 'Cari Anime Sekarang'}</span>
+            {loading ? <RefreshCw size={18} className="animate-spin" /> : <Search size={18} />}
+            <span>{loading ? 'Scanning Database...' : 'Analyze Screenshot'}</span>
           </button>
         </form>
       </div>
 
       {previewUrl && (
         <div className="flex justify-center animate-in fade-in zoom-in-95">
-          <div className="relative group">
-            <img src={previewUrl} alt="Preview" className="max-h-48 rounded-xl border border-gray-700 shadow-2xl" />
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-xl">
-               <p className="text-white text-xs font-bold uppercase tracking-widest">Image Preview</p>
+          <div className="relative group border-4 border-[var(--border-color)] bg-[var(--bg-primary)] p-2">
+            <img src={previewUrl} alt="Preview" className="max-h-48 border border-[var(--border-color)]" />
+            <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+               <p className="text-white text-[10px] font-black uppercase tracking-widest">Analysis Target</p>
             </div>
           </div>
         </div>
       )}
 
       {error && (
-        <div className="bg-red-950/40 border border-red-900/50 p-4 rounded-xl flex items-center gap-3 text-red-200 animate-in fade-in zoom-in-95">
-          <AlertCircle className="shrink-0 text-red-500" size={24} />
-          <p className="font-medium">{error}</p>
+        <div className="bg-red-500/10 border-l-4 border-red-500 p-6 flex items-center gap-4 text-red-500 animate-in fade-in zoom-in-95">
+          <AlertCircle className="shrink-0" size={24} />
+          <p className="font-bold text-sm">{error}</p>
         </div>
       )}
 
       {results && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
           {results.map((item, idx) => (
-            <div key={idx} className="bg-gray-950 border border-gray-800 rounded-2xl overflow-hidden group hover:border-blue-900/50 transition-all flex flex-col shadow-lg">
-              <div className="relative aspect-video overflow-hidden bg-black">
+            <div key={idx} className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] group hover:border-blue-600 transition-all flex flex-col shadow-lg">
+              <div className="relative aspect-video overflow-hidden bg-black border-b-2 border-[var(--border-color)]">
                 <img 
                   src={item.image} 
                   alt="Screenshot" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                 />
-                <div className="absolute top-2 right-2 bg-blue-600/90 text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">
+                <div className="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-black px-3 py-1 uppercase tracking-widest">
                   {(item.similarity * 100).toFixed(1)}% Match
                 </div>
               </div>
               
-              <div className="p-5 flex-1 flex flex-col space-y-4">
+              <div className="p-6 flex-1 flex flex-col space-y-6">
                 <div>
-                  <h3 className="text-lg font-bold text-white line-clamp-2 leading-tight group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-lg font-black text-[var(--text-primary)] leading-tight uppercase tracking-tight group-hover:text-blue-600 transition-colors line-clamp-2">
                     {item.anilist?.title?.romaji || item.filename}
                   </h3>
-                  <p className="text-gray-500 text-sm mt-1">
+                  <p className="text-[var(--text-secondary)] text-xs font-bold uppercase tracking-wide mt-2 line-clamp-1">
                     {item.anilist?.title?.english || item.anilist?.title?.native}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div className="flex items-center gap-2 text-gray-400 bg-gray-900/50 p-2 rounded-lg border border-gray-800">
-                    <Info size={14} className="text-blue-500" />
-                    <span>Ep {item.episode || '?'}</span>
+                <div className="grid grid-cols-2 gap-4 text-xs">
+                  <div className="flex items-center gap-2 text-[var(--text-secondary)] bg-[var(--bg-secondary)] p-3 border-2 border-[var(--border-color)]">
+                    <Info size={14} className="text-blue-600" />
+                    <span className="font-bold uppercase">Ep {item.episode || '?'}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-400 bg-gray-900/50 p-2 rounded-lg border border-gray-800">
-                    <Clock size={14} className="text-blue-500" />
-                    <span>{formatTime(item.from)}</span>
+                  <div className="flex items-center gap-2 text-[var(--text-secondary)] bg-[var(--bg-secondary)] p-3 border-2 border-[var(--border-color)]">
+                    <Clock size={14} className="text-blue-600" />
+                    <span className="font-bold uppercase">{formatTime(item.from)}</span>
                   </div>
                 </div>
 
-                <div className="pt-2 flex gap-2">
+                <div className="pt-2 flex gap-3">
                    <a 
                     href={item.video} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="flex-1 bg-gray-900 hover:bg-gray-800 text-gray-300 py-2 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-2 border border-gray-800"
+                    className="flex-1 bg-[var(--text-primary)] hover:bg-blue-600 text-[var(--bg-primary)] hover:text-white py-3 text-[10px] font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2"
                   >
-                    <Play size={12} /> Preview Video
+                    <Play size={12} /> Preview
                   </a>
                   <a 
                     href={`https://anilist.co/anime/${item.anilist}`} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="p-2 bg-gray-900 hover:bg-gray-800 text-gray-300 rounded-lg transition-colors border border-gray-800"
+                    className="p-3 bg-[var(--bg-secondary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] text-[var(--text-secondary)] transition-colors border-2 border-[var(--border-color)]"
                   >
                     <ExternalLink size={16} />
                   </a>
@@ -223,8 +225,8 @@ export default function TraceMoe() {
       )}
 
       {results && results.length === 0 && (
-        <div className="text-center py-20 bg-gray-950 rounded-2xl border border-gray-800 border-dashed">
-          <p className="text-gray-500">Tidak ada hasil yang ditemukan.</p>
+        <div className="text-center py-20 bg-[var(--bg-secondary)] border-2 border-[var(--border-color)] border-dashed">
+          <p className="text-[var(--text-secondary)] font-bold uppercase tracking-widest text-xs">No matching scenes found.</p>
         </div>
       )}
     </div>

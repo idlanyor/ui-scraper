@@ -41,29 +41,32 @@ export default function Jkt48Live() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10 animate-in fade-in duration-500 pb-20">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold flex items-center gap-3">
-          <Radio className="text-red-500 animate-pulse" />
-          JKT48 Live Schedule
-        </h2>
+        <div>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <Radio className="text-red-600 animate-pulse" size={36} />
+            JKT48 Live
+          </h2>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Real-time Showroom & IDN Live monitor.</p>
+        </div>
         <button 
           onClick={() => { setLoading(true); fetchLive(); }}
-          className="bg-gray-800 hover:bg-gray-700 text-sm px-4 py-2 rounded-lg transition-colors"
+          className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] text-[var(--text-primary)] hover:border-red-600 hover:text-red-600 px-6 py-3 font-black uppercase tracking-widest text-[10px] transition-all"
         >
           Refresh
         </button>
       </div>
 
       {loading && data.live.length === 0 && (
-        <div className="text-center py-20">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500 mx-auto"></div>
-          <p className="mt-4 text-gray-400">Checking live status...</p>
+        <div className="text-center py-20 flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-red-600 border-t-transparent animate-spin" />
+          <p className="font-black uppercase tracking-widest text-xs">Scanning Frequencies</p>
         </div>
       )}
 
       {error && (
-        <div className="bg-red-900/30 border border-red-800 text-red-200 p-4 rounded-lg">
+        <div className="bg-red-500/10 border-l-4 border-red-500 text-red-500 p-4 font-bold text-sm">
           Error: {error}
         </div>
       )}
@@ -71,9 +74,9 @@ export default function Jkt48Live() {
       {!loading && !error && (
         <div className="space-y-12">
           {/* NOW LIVE SECTION */}
-          <section className="space-y-4">
-            <h3 className="text-xl font-semibold flex items-center gap-2 border-b border-gray-800 pb-2">
-              <span className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+          <section className="space-y-6">
+            <h3 className="text-2xl font-black uppercase tracking-tight text-[var(--text-primary)] flex items-center gap-3 border-b-2 border-[var(--border-color)] pb-4">
+              <span className="w-4 h-4 bg-red-600 animate-pulse border-2 border-[var(--bg-primary)] ring-2 ring-red-600"></span>
               On Live Now
             </h3>
             
@@ -85,31 +88,31 @@ export default function Jkt48Live() {
                     href={live.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="bg-gray-950 border border-gray-800 rounded-2xl overflow-hidden hover:border-red-500/50 transition-all group flex flex-col"
+                    className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] group hover:border-red-600 transition-all flex flex-col shadow-sm"
                   >
-                    <div className="aspect-video relative overflow-hidden bg-gray-900">
+                    <div className="aspect-video relative overflow-hidden bg-[var(--bg-secondary)] border-b-2 border-[var(--border-color)]">
                       <img 
                         src={live.image || 'https://placehold.co/400x225/111/fff?text=No+Image'} 
                         alt={live.name} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                       />
-                      <div className="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                      <div className="absolute top-0 left-0 bg-red-600 text-white text-[10px] font-black px-3 py-1 uppercase tracking-widest">
                         {live.platform}
                       </div>
-                      <div className="absolute bottom-2 right-2 bg-black/60 backdrop-blur-md text-white text-xs px-2 py-1 rounded flex items-center gap-1.5">
+                      <div className="absolute bottom-0 right-0 bg-black/80 text-white text-[10px] font-bold px-3 py-1 flex items-center gap-1.5 uppercase tracking-wider">
                         <Users size={12} />
                         {live.viewers.toLocaleString()}
                       </div>
                     </div>
-                    <div className="p-4 flex-1 flex flex-col justify-between">
+                    <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                       <div>
-                        <h4 className="font-bold text-lg leading-tight group-hover:text-red-400 transition-colors">
+                        <h4 className="font-black text-xl uppercase tracking-tight leading-none group-hover:text-red-600 transition-colors">
                           {live.name}
                         </h4>
                       </div>
-                      <div className="mt-4 flex items-center justify-between text-sm text-gray-400">
-                        <span className="flex items-center gap-1 text-xs">
-                           Watch Live <ExternalLink size={12} />
+                      <div className="pt-4 border-t-2 border-[var(--border-color)] flex items-center justify-between">
+                        <span className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                           Watch Stream <ExternalLink size={12} />
                         </span>
                       </div>
                     </div>
@@ -117,16 +120,16 @@ export default function Jkt48Live() {
                 ))}
               </div>
             ) : (
-              <div className="bg-gray-900/50 border border-gray-800 rounded-2xl py-12 text-center">
-                <p className="text-gray-500 italic">No members are currently live.</p>
+              <div className="bg-[var(--bg-secondary)] border-2 border-[var(--border-color)] py-12 text-center">
+                <p className="text-[var(--text-secondary)] font-bold uppercase tracking-widest text-xs">No members are currently live.</p>
               </div>
             )}
           </section>
 
           {/* UPCOMING SECTION */}
-          <section className="space-y-4">
-            <h3 className="text-xl font-semibold flex items-center gap-2 border-b border-gray-800 pb-2 text-gray-400">
-              <Calendar size={20} />
+          <section className="space-y-6">
+            <h3 className="text-2xl font-black uppercase tracking-tight text-[var(--text-primary)] flex items-center gap-3 border-b-2 border-[var(--border-color)] pb-4">
+              <Calendar size={24} className="text-[var(--text-secondary)]" />
               Upcoming Schedules
             </h3>
             
@@ -138,26 +141,26 @@ export default function Jkt48Live() {
                     href={sched.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="bg-gray-950 border border-gray-900 rounded-xl p-4 flex items-center gap-4 hover:border-blue-500/50 transition-colors group"
+                    className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] p-4 flex items-center gap-4 hover:border-[var(--accent-color)] transition-colors group"
                   >
-                    <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-800 shrink-0">
+                    <div className="w-12 h-12 border-2 border-[var(--border-color)] shrink-0 overflow-hidden">
                       <img 
                         src={sched.image || 'https://placehold.co/100x100/111/fff?text=JKT'} 
                         alt={sched.name} 
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform"
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all"
                       />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="font-bold text-sm truncate group-hover:text-blue-400">{sched.name}</h4>
-                      <p className="text-xs text-blue-400 font-medium mt-0.5">{formatDate(sched.time)}</p>
-                      <p className="text-[10px] text-gray-500 mt-1 uppercase tracking-tighter">{sched.platform}</p>
+                      <h4 className="font-black text-xs uppercase tracking-tight truncate group-hover:text-[var(--accent-color)]">{sched.name}</h4>
+                      <p className="text-[10px] text-[var(--accent-color)] font-bold mt-0.5 uppercase tracking-wider">{formatDate(sched.time)}</p>
+                      <p className="text-[8px] text-[var(--text-secondary)] mt-1 uppercase tracking-widest font-black">{sched.platform}</p>
                     </div>
                   </a>
                 ))}
               </div>
             ) : (
-              <div className="bg-gray-900/50 border border-gray-800 rounded-2xl py-8 text-center">
-                <p className="text-gray-500 italic">No upcoming schedules found.</p>
+              <div className="bg-[var(--bg-secondary)] border-2 border-[var(--border-color)] py-12 text-center">
+                <p className="text-[var(--text-secondary)] font-bold uppercase tracking-widest text-xs">No upcoming schedules found.</p>
               </div>
             )}
           </section>

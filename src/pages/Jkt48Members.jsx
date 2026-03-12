@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Search } from 'lucide-react';
+import { Search, X, ExternalLink, Users } from 'lucide-react';
 
 export default function Jkt48Members() {
   const [members, setMembers] = useState([]);
@@ -31,7 +31,6 @@ export default function Jkt48Members() {
   const [detailLoading, setDetailLoading] = useState(false);
 
   const fetchDetail = async (profileUrl) => {
-    // URL format: /member/detail/id/260?lang=id
     const idMatch = profileUrl.match(/\/id\/(\d+)/);
     if (!idMatch) return;
     
@@ -53,47 +52,63 @@ export default function Jkt48Members() {
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold">JKT48 Members</h2>
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" size={18} />
+    <div className="space-y-8 animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <Users className="text-red-600" size={36} />
+            JKT48 Members
+          </h2>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Directory of active JKT48 idols.</p>
+        </div>
+        <div className="relative w-full md:w-80">
+          <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[var(--text-secondary)]" size={18} />
           <input 
             type="text" 
-            placeholder="Search member..." 
-            className="bg-gray-800 border border-gray-700 text-white pl-10 pr-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Search by name or status..." 
+            className="w-full bg-[var(--bg-primary)] border-2 border-[var(--border-color)] text-[var(--text-primary)] pl-12 pr-4 py-3 focus:outline-none focus:border-[var(--accent-color)] transition-all font-medium"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
           />
         </div>
       </div>
 
-      {loading && <div className="text-center py-10"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div><p className="mt-4 text-gray-400">Loading members...</p></div>}
+      {loading && (
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          {[...Array(10)].map((_, i) => (
+            <div key={i} className="aspect-[3/4] bg-[var(--bg-secondary)] animate-pulse border-2 border-[var(--border-color)]" />
+          ))}
+        </div>
+      )}
       
-      {error && <div className="bg-red-900/30 border border-red-800 text-red-200 p-4 rounded-lg">{error}</div>}
+      {error && (
+        <div className="bg-red-500/10 border-l-4 border-red-500 text-red-500 p-4 font-bold">
+          {error}
+        </div>
+      )}
 
       {!loading && !error && (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
           {filteredMembers.map((member, idx) => (
-            <div key={idx} className="bg-gray-950 border border-gray-800 rounded-xl overflow-hidden hover:border-gray-600 transition-all group">
-              <div className="aspect-[3/4] overflow-hidden bg-gray-900 relative">
+            <div 
+              key={idx} 
+              onClick={() => fetchDetail(member.profileUrl)}
+              className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] overflow-hidden hover:border-red-600 transition-all group cursor-pointer"
+            >
+              <div className="aspect-[3/4] overflow-hidden bg-[var(--bg-secondary)] relative border-b-2 border-[var(--border-color)] group-hover:border-red-600">
                 {member.imgUrl ? (
-                  <img src={member.imgUrl} alt={member.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src={member.imgUrl} alt={member.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                 ) : (
-                  <div className="flex items-center justify-center h-full text-gray-600">No Image</div>
+                  <div className="flex items-center justify-center h-full text-[var(--text-secondary)] font-black text-xs uppercase tracking-widest">No Image</div>
                 )}
-                <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-sm text-xs px-2 py-1 rounded text-white">
+                <div className="absolute bottom-0 left-0 right-0 bg-red-600 text-[10px] font-black uppercase text-white px-2 py-1 tracking-[0.2em] transform translate-y-full group-hover:translate-y-0 transition-transform">
                   {member.status}
                 </div>
               </div>
-              <div className="p-4">
-                <h3 className="font-bold text-lg truncate" title={member.name}>{member.name}</h3>
-                <button 
-                  onClick={() => fetchDetail(member.profileUrl)}
-                  className="text-sm text-blue-400 hover:text-blue-300 mt-2 block w-full text-left"
-                >
-                  View Detail &rarr;
-                </button>
+              <div className="p-3">
+                <h3 className="font-bold text-sm uppercase tracking-tight text-[var(--text-primary)] truncate group-hover:text-red-600 transition-colors" title={member.name}>
+                  {member.name}
+                </h3>
               </div>
             </div>
           ))}
@@ -102,47 +117,56 @@ export default function Jkt48Members() {
 
       {/* Modal Detail */}
       {(selectedMember || detailLoading) && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-gray-950 border border-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
+        <div className="fixed inset-0 bg-[var(--bg-primary)]/80 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[var(--bg-primary)] border-4 border-[var(--border-color)] max-w-3xl w-full relative">
             <button 
               onClick={() => setSelectedMember(null)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white"
+              className="absolute -top-4 -right-4 bg-red-600 text-white p-2 border-2 border-[var(--border-color)] hover:bg-black transition-colors"
             >
-              ✕
+              <X size={20} />
             </button>
             
             {detailLoading ? (
-              <div className="p-20 text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
+              <div className="p-20 text-center flex flex-col items-center gap-4">
+                <div className="w-12 h-12 border-4 border-red-600 border-t-transparent animate-spin" />
+                <span className="font-black uppercase tracking-widest text-xs">Loading Profile</span>
               </div>
             ) : (
-              <div className="p-6 md:p-8 flex flex-col md:flex-row gap-8">
-                <div className="w-full md:w-1/2 aspect-[3/4] bg-gray-900 rounded-xl overflow-hidden shrink-0">
+              <div className="grid md:grid-cols-2">
+                <div className="aspect-[3/4] bg-[var(--bg-secondary)] border-b-4 md:border-b-0 md:border-r-4 border-[var(--border-color)]">
                   <img src={selectedMember.imgUrl} alt={selectedMember.name} className="w-full h-full object-cover" />
                 </div>
-                <div className="flex-1 space-y-6">
-                  <h3 className="text-3xl font-bold border-b border-gray-800 pb-4">{selectedMember.name}</h3>
-                  <div className="space-y-4">
+                <div className="p-8 space-y-8">
+                  <div>
+                    <h3 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] leading-none">{selectedMember.name}</h3>
+                    <div className="mt-2 inline-block bg-red-600 text-white px-3 py-1 text-[10px] font-black uppercase tracking-[0.3em]">
+                      Official Profile
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4">
                     {[
-                      { label: 'Nama Panggilan', value: selectedMember.nickname },
-                      { label: 'Tanggal Lahir', value: selectedMember.birthDate },
-                      { label: 'Golongan Darah', value: selectedMember.bloodType },
-                      { label: 'Horoskop', value: selectedMember.horoscope },
-                      { label: 'Tinggi Badan', value: selectedMember.height },
+                      { label: 'Nickname', value: selectedMember.nickname },
+                      { label: 'Birth Date', value: selectedMember.birthDate },
+                      { label: 'Blood Type', value: selectedMember.bloodType },
+                      { label: 'Horoscope', value: selectedMember.horoscope },
+                      { label: 'Height', value: selectedMember.height },
                     ].map(item => (
-                      <div key={item.label} className="flex justify-between border-b border-gray-900 pb-2">
-                        <span className="text-gray-500">{item.label}</span>
-                        <span className="font-medium">{item.value || '-'}</span>
+                      <div key={item.label} className="border-b-2 border-[var(--border-color)] pb-2">
+                        <div className="text-[10px] font-black uppercase text-[var(--text-secondary)] tracking-widest">{item.label}</div>
+                        <div className="text-lg font-bold text-[var(--text-primary)]">{item.value || 'N/A'}</div>
                       </div>
                     ))}
                   </div>
+
                   <a 
                     href={`https://jkt48.com/member/detail/id/${selectedMember.idMatch || ''}?lang=id`} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-xl font-bold transition-colors"
+                    className="block w-full bg-black text-white text-center py-4 font-black uppercase tracking-widest text-xs hover:bg-red-600 transition-colors flex items-center justify-center gap-2"
                   >
-                    Buka Website JKT48
+                    <ExternalLink size={16} />
+                    View Original Profile
                   </a>
                 </div>
               </div>

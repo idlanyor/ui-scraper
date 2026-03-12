@@ -1,20 +1,21 @@
 import { Link, useLocation } from 'react-router-dom';
 
-export default function NavItem({ to, icon: Icon, label }) {
+export default function NavItem({ to, icon: Icon, label, onClick }) {
   const location = useLocation();
   const isActive = location.pathname === to;
   
   return (
     <Link
       to={to}
-      className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+      onClick={onClick}
+      className={`flex items-center space-x-3 px-4 py-2.5 transition-all duration-200 border-l-2 ${
         isActive
-          ? 'bg-blue-600 text-white shadow-md'
-          : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+          ? 'bg-[var(--bg-secondary)] text-[var(--accent-color)] border-[var(--accent-color)] font-bold'
+          : 'text-[var(--text-secondary)] border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]'
       }`}
     >
-      <Icon size={20} />
-      <span className="font-medium">{label}</span>
+      <Icon size={18} strokeWidth={isActive ? 2.5 : 2} />
+      <span className="text-sm tracking-tight">{label}</span>
     </Link>
   );
 }

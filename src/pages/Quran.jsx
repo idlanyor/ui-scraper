@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { Book, Search, Play, Volume2, ArrowLeft, Pause, Loader2 } from 'lucide-react';
+import { Book, Search, Play, ArrowLeft, Pause, Loader2 } from 'lucide-react';
 
 export default function Quran() {
   const [surahList, setSurahList] = useState([]);
@@ -54,10 +54,16 @@ export default function Quran() {
 
   const fetchSurahList = async () => {
     try {
-      const { data } = await axios.get('/api/quran/surah');
-      setSurahList(data);
+      const { data } = await axios.get('/api/quran');
+      if (Array.isArray(data)) {
+        setSurahList(data);
+      } else {
+        console.error('Data is not an array:', data);
+        setSurahList([]);
+      }
     } catch (err) {
       console.error(err);
+      setSurahList([]);
     } finally {
       setLoading(false);
     }
@@ -80,24 +86,29 @@ export default function Quran() {
     }
   };
 
-  const filteredSurahs = surahList.filter(s => 
+  const filteredSurahs = Array.isArray(surahList) ? surahList.filter(s => 
     s.transliteration.toLowerCase().includes(search.toLowerCase()) ||
     s.id.toString().includes(search)
-  );
+  ) : [];
 
   if (loading) {
-    return <div className="text-center py-20"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div></div>;
+    return (
+      <div className="text-center py-20 flex flex-col items-center gap-4">
+        <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent animate-spin" />
+        <span className="font-black uppercase tracking-widest text-xs">Loading Scripture</span>
+      </div>
+    );
   }
 
   return (
-    <div className="space-y-6 pb-20">
-      <div className="flex justify-between items-center">
+    <div className="space-y-10 pb-20 animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="text-3xl font-bold flex items-center gap-3">
-            <Book className="text-emerald-500" size={32} />
-            Al-Qur'an Online
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <Book className="text-emerald-600" size={36} />
+            Al-Qur'an
           </h2>
-          <p className="text-gray-400">Sumber: equran.id</p>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Digital scripture exploration system.</p>
         </div>
         {selectedSurah && (
           <button 
@@ -107,23 +118,23 @@ export default function Quran() {
               setSelectedSurah(null); 
               setSurahDetail(null); 
             }}
-            className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-lg transition-colors"
+            className="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 font-black uppercase tracking-widest text-[10px] hover:opacity-90 transition-all"
           >
-            <ArrowLeft size={18} /> Kembali
+            <ArrowLeft size={16} /> Return to Index
           </button>
         )}
       </div>
 
       {!selectedSurah ? (
-        <div className="space-y-6">
+        <div className="space-y-8">
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={20} />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" size={20} />
             <input 
               type="text" 
-              placeholder="Cari surat (contoh: Al-Fatihah atau 1)..."
+              placeholder="Search by chapter name or number..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-gray-950 border border-gray-800 rounded-xl py-3 pl-12 pr-4 focus:border-emerald-500 focus:outline-none transition-colors"
+              className="w-full bg-[var(--bg-primary)] border-2 border-[var(--border-color)] p-5 pl-14 text-[var(--text-primary)] focus:outline-none focus:border-emerald-600 transition-all font-medium"
             />
           </div>
 
@@ -132,16 +143,16 @@ export default function Quran() {
               <button 
                 key={surah.id}
                 onClick={() => fetchSurahDetail(surah.id)}
-                className="flex items-center p-4 bg-gray-950 border border-gray-800 rounded-xl hover:border-emerald-500 hover:bg-gray-900 transition-all text-left group"
+                className="flex items-center p-6 bg-[var(--bg-primary)] border-2 border-[var(--border-color)] hover:border-emerald-600 transition-all text-left group"
               >
-                <div className="w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center font-bold text-emerald-500 border border-gray-800 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                <div className="w-12 h-12 border-2 border-[var(--border-color)] flex items-center justify-center font-black text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-all">
                   {surah.id}
                 </div>
-                <div className="ml-4 flex-1">
-                  <div className="font-bold text-white">{surah.transliteration}</div>
-                  <div className="text-xs text-gray-500">{surah.translation} • {surah.total_verses} Ayat</div>
+                <div className="ml-5 flex-1">
+                  <div className="font-black text-sm uppercase tracking-tight text-[var(--text-primary)]">{surah.transliteration}</div>
+                  <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-widest mt-0.5">{surah.translation}</div>
                 </div>
-                <div className="text-2xl font-arabic text-emerald-500">
+                <div className="text-3xl font-arabic text-emerald-600 group-hover:scale-110 transition-transform">
                    {surah.name}
                 </div>
               </button>
@@ -149,69 +160,73 @@ export default function Quran() {
           </div>
         </div>
       ) : (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="space-y-10 animate-in slide-in-from-bottom-8 duration-700">
           {detailLoading ? (
-            <div className="text-center py-20"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500 mx-auto"></div></div>
+            <div className="text-center py-20 flex flex-col items-center gap-4">
+              <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent animate-spin" />
+              <span className="font-black uppercase tracking-widest text-xs">Accessing Data</span>
+            </div>
           ) : surahDetail && (
             <>
-              <div className="bg-gradient-to-r from-emerald-900/20 to-teal-900/20 border border-emerald-500/30 p-8 rounded-3xl text-center space-y-4 relative overflow-hidden">
-                <div className="relative z-10 space-y-4">
-                    <h1 className="text-5xl font-arabic text-emerald-400">{surahDetail.name}</h1>
-                    <div className="text-2xl font-bold text-white">{surahDetail.transliteration}</div>
-                    <div className="text-gray-400">{surahDetail.translation} • {surahDetail.total_verses} Ayat</div>
+              <div className="bg-[var(--bg-primary)] border-4 border-emerald-600 p-10 text-center space-y-6 relative overflow-hidden">
+                <div className="relative z-10 space-y-6">
+                    <h1 className="text-6xl font-arabic text-emerald-600">{surahDetail.name}</h1>
+                    <div>
+                      <div className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)]">{surahDetail.transliteration}</div>
+                      <div className="text-[10px] font-black uppercase text-[var(--text-secondary)] tracking-[0.4em] mt-2">{surahDetail.translation} • {surahDetail.total_verses} Verses</div>
+                    </div>
                     
                     <div className="flex justify-center pt-4">
                         <button 
                             onClick={() => toggleAudio(surahDetail.audioFull)}
-                            className="flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-full font-bold transition-all shadow-lg hover:shadow-emerald-500/20"
+                            className="flex items-center gap-3 bg-emerald-600 text-white px-10 py-4 font-black uppercase tracking-widest text-xs hover:opacity-90 transition-all shadow-lg shadow-emerald-600/20"
                         >
                             {playingUrl === surahDetail.audioFull ? (
-                                <><Pause size={20} fill="currentColor" /> Stop Murottal</>
+                                <><Pause size={18} fill="currentColor" /> Terminate Audio</>
                             ) : (
-                                <><Play size={20} fill="currentColor" /> Putar Murottal</>
+                                <><Play size={18} fill="currentColor" /> Activate Audio</>
                             )}
                         </button>
                     </div>
 
                     {surahDetail.id !== 1 && surahDetail.id !== 9 && (
-                        <div className="pt-10 text-4xl font-arabic text-white">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+                        <div className="pt-10 text-5xl font-arabic text-[var(--text-primary)]">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
                     )}
                 </div>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {surahDetail.verses.map((verse) => (
-                  <div key={verse.verse_number} className="bg-gray-950 border border-gray-800 rounded-2xl p-6 md:p-8 space-y-6 hover:border-gray-700 transition-colors">
-                    <div className="flex justify-between items-start gap-4">
-                      <div className="flex flex-col gap-2">
-                         <div className="w-10 h-10 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center font-bold border border-emerald-500/20">
+                  <div key={verse.verse_number} className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] p-8 md:p-12 space-y-10 hover:border-emerald-600 transition-colors">
+                    <div className="flex flex-col md:flex-row justify-between items-start gap-8">
+                      <div className="flex flex-row md:flex-col gap-4">
+                         <div className="w-12 h-12 border-2 border-emerald-600 text-emerald-600 flex items-center justify-center font-black text-sm">
                            {verse.verse_number}
                          </div>
                          {verse.audio && (
                             <button 
                                 onClick={() => toggleAudio(verse.audio)}
-                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-all border ${
+                                className={`w-12 h-12 border-2 flex items-center justify-center transition-all ${
                                     playingUrl === verse.audio 
-                                    ? 'bg-emerald-500 text-white border-emerald-400' 
-                                    : 'bg-gray-900 hover:bg-gray-800 text-gray-400 hover:text-emerald-500 border-gray-800'
+                                    ? 'bg-emerald-600 text-white border-emerald-600' 
+                                    : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-color)] hover:border-emerald-600 hover:text-emerald-600'
                                 }`}
-                                title="Play Audio"
                             >
                                 {playingUrl === verse.audio ? (
-                                    audioLoading ? <Loader2 size={16} className="animate-spin" /> : <Pause size={16} fill="currentColor" />
+                                    audioLoading ? <Loader2 size={16} className="animate-spin" /> : <Pause size={18} fill="currentColor" />
                                 ) : (
-                                    <Play size={16} fill="currentColor" />
+                                    <Play size={18} fill="currentColor" />
                                 )}
                             </button>
                          )}
                       </div>
-                      <div className="flex-1 text-right text-3xl md:text-4xl font-arabic leading-loose text-white">
+                      <div className="flex-1 text-right text-4xl md:text-5xl font-arabic leading-[1.8] text-[var(--text-primary)]">
                         {verse.arab}
                       </div>
                     </div>
-                    <div className="space-y-2">
-                       <div className="text-emerald-400 italic text-sm font-medium">{verse.latin}</div>
-                       <div className="text-gray-300 leading-relaxed">{verse.translation}</div>
+                    <div className="space-y-4 pt-6 border-t-2 border-[var(--border-color)]">
+                       <div className="text-emerald-600 font-bold text-sm tracking-tight">{verse.latin}</div>
+                       <div className="text-[var(--text-primary)] leading-relaxed font-medium">{verse.translation}</div>
                     </div>
                   </div>
                 ))}

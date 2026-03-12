@@ -42,78 +42,90 @@ export default function AksaraJawa() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold">Translate Aksara Jawa</h2>
-        <p className="text-gray-400">Konversi Latin ke Aksara Jawa dan sebaliknya</p>
+    <div className="max-w-5xl mx-auto space-y-10 animate-in fade-in duration-500">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-4xl font-black uppercase tracking-tighter text-[var(--text-primary)] flex items-center gap-3">
+            <Languages className="text-[var(--accent-color)]" size={36} />
+            Aksara Jawa
+          </h2>
+          <p className="text-[var(--text-secondary)] font-medium mt-1">Transliterasi Latin ke Aksara Jawa (dan sebaliknya).</p>
+        </div>
       </div>
 
-      <div className="flex flex-col md:flex-row items-center gap-4">
-        <div className="flex-1 w-full">
-            <div className="bg-gray-800 text-gray-400 text-xs font-bold uppercase px-4 py-2 rounded-t-lg border-x border-t border-gray-700">
-                {mode === 'latin-to-aksara' ? 'Latin' : 'Aksara Jawa'}
+      <div className="flex flex-col md:flex-row items-stretch gap-0 border-2 border-[var(--border-color)] bg-[var(--bg-primary)]">
+        <div className="flex-1 flex flex-col border-b-2 md:border-b-0 md:border-r-2 border-[var(--border-color)]">
+            <div className="bg-[var(--bg-secondary)] text-[var(--text-secondary)] text-xs font-black uppercase tracking-widest px-6 py-4 border-b-2 border-[var(--border-color)]">
+                {mode === 'latin-to-aksara' ? 'Latin Input' : 'Aksara Output'}
             </div>
             <textarea 
-                className="w-full bg-gray-950 border border-gray-700 text-white p-4 rounded-b-lg h-48 focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none md:text-xl"
-                placeholder="Masukkan teks di sini..."
+                className="w-full flex-1 bg-[var(--bg-primary)] text-[var(--text-primary)] p-6 focus:outline-none focus:bg-[var(--bg-secondary)]/30 transition-all resize-none md:text-lg font-medium min-h-[200px]"
+                placeholder="Type content here..."
                 value={text}
                 onChange={(e) => setText(e.target.value)}
             />
         </div>
 
-        <button 
-            onClick={handleSwap}
-            className="p-3 bg-gray-800 hover:bg-gray-700 text-orange-500 rounded-full transition-all border border-gray-700 shadow-lg"
-            title="Swap Language"
-        >
-            <ArrowRightLeft size={24} />
-        </button>
+        <div className="relative flex items-center justify-center -my-3 md:-mx-3 md:my-auto z-10 p-4">
+           <button 
+                onClick={handleSwap}
+                className="p-4 bg-[var(--accent-color)] text-white hover:opacity-90 transition-all border-4 border-[var(--bg-primary)] shadow-lg"
+                title="Swap Language"
+            >
+                <ArrowRightLeft size={20} />
+            </button>
+        </div>
 
-        <div className="flex-1 w-full">
-            <div className="bg-gray-800 text-gray-400 text-xs font-bold uppercase px-4 py-2 rounded-t-lg border-x border-t border-gray-700 flex justify-between items-center">
-                <span>{mode === 'latin-to-aksara' ? 'Aksara Jawa' : 'Latin'}</span>
+        <div className="flex-1 flex flex-col">
+            <div className="bg-[var(--bg-secondary)] text-[var(--text-secondary)] text-xs font-black uppercase tracking-widest px-6 py-4 border-b-2 border-[var(--border-color)] flex justify-between items-center">
+                <span>{mode === 'latin-to-aksara' ? 'Aksara Result' : 'Latin Result'}</span>
                 {result && (
-                    <button onClick={copyToClipboard} className="text-orange-500 hover:text-orange-400 flex items-center gap-1">
+                    <button onClick={copyToClipboard} className="text-[var(--accent-color)] hover:text-[var(--text-primary)] flex items-center gap-2 transition-colors">
                         {copied ? <Check size={14} /> : <Copy size={14} />}
-                        <span className="text-[10px]">{copied ? 'Copied' : 'Copy'}</span>
+                        <span className="text-[10px] font-bold">{copied ? 'COPIED' : 'COPY'}</span>
                     </button>
                 )}
             </div>
-            <div className="w-full bg-gray-900 border border-gray-700 text-white p-4 rounded-b-lg h-48 overflow-y-auto md:text-2xl font-javanese leading-relaxed relative">
+            <div className="w-full flex-1 bg-[var(--bg-primary)] text-[var(--text-primary)] p-6 min-h-[200px] overflow-y-auto md:text-2xl font-javanese leading-relaxed relative">
                 {loading ? (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gray-900/50 backdrop-blur-sm">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500"></div>
+                    <div className="absolute inset-0 flex items-center justify-center bg-[var(--bg-primary)]/80 backdrop-blur-sm">
+                        <div className="w-8 h-8 border-4 border-[var(--accent-color)] border-t-transparent animate-spin"></div>
                     </div>
                 ) : (
-                    result || <span className="text-gray-600 text-base md:text-xl">Hasil terjemahan akan muncul di sini...</span>
+                    result || <span className="text-[var(--text-secondary)] text-base font-sans font-medium opacity-50">Translation results will appear here...</span>
                 )}
             </div>
         </div>
       </div>
 
-      <div className="flex justify-center">
+      <div className="flex justify-end">
         <button 
             onClick={handleTransliterate}
             disabled={loading || !text}
-            className="bg-orange-600 hover:bg-orange-700 text-white px-12 py-3 rounded-xl font-bold text-lg transition-all shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            className="w-full md:w-auto bg-[var(--accent-color)] hover:opacity-90 text-white px-10 py-4 font-black uppercase tracking-widest text-xs transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
         >
-            <Languages size={20} />
-            {loading ? 'Sedang Diproses...' : 'Terjemahkan'}
+            <Languages size={18} />
+            {loading ? 'Processing...' : 'Transliterate'}
         </button>
       </div>
 
-      {error && <div className="bg-red-900/30 border border-red-800 text-red-200 p-4 rounded-lg text-center">{error}</div>}
+      {error && (
+        <div className="bg-red-500/10 border-l-4 border-red-500 text-red-500 p-4 font-bold text-sm">
+          {error}
+        </div>
+      )}
 
-      <div className="bg-gray-950 border border-gray-800 rounded-2xl p-8 space-y-4">
-          <h3 className="text-xl font-bold">Tentang Aksara Jawa</h3>
-          <p className="text-gray-400 leading-relaxed">
-            Aksara Jawa, juga dikenal sebagai Hanacaraka atau Carakan, adalah salah satu aksara tradisional Nusantara yang digunakan untuk menulis bahasa Jawa. 
-            Aksara ini memiliki 20 huruf dasar (Nglegena), pasangan, serta berbagai sandangan untuk bunyi vokal dan konsonan akhir.
+      <div className="bg-[var(--bg-primary)] border-2 border-[var(--border-color)] p-8 space-y-6">
+          <h3 className="text-xl font-black uppercase tracking-tight text-[var(--text-primary)]">About Aksara Jawa</h3>
+          <p className="text-[var(--text-secondary)] leading-relaxed font-medium max-w-3xl">
+            Aksara Jawa (Hanacaraka) is a traditional script used to write the Javanese language. 
+            It consists of 20 basic letters (Nglegena), pairs (Pasangan), and various diacritics (Sandhangan).
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4 pt-4">
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-2 pt-4">
               {['ha','na','ca','ra','ka','da','ta','sa','wa','la','pa','dha','ja','ya','nya','ma','ga','ba','tha','nga'].map(a => (
-                  <div key={a} className="bg-gray-900 p-3 rounded-xl border border-gray-800 text-center space-y-1">
-                      <div className="text-2xl text-orange-500 font-bold">{a}</div>
+                  <div key={a} className="bg-[var(--bg-secondary)] p-3 border border-[var(--border-color)] text-center hover:border-[var(--accent-color)] transition-colors group cursor-default">
+                      <div className="text-xl text-[var(--accent-color)] font-bold mb-1">{a}</div>
+                      <div className="text-[10px] font-black uppercase text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">{a}</div>
                   </div>
               ))}
           </div>
